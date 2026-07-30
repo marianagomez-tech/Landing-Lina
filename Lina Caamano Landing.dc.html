@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Montserrat:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet" />
+<script src="./image-slot.js"></script>
+<style>
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  section[id] { scroll-margin-top: var(--nav-h, 92px); }
+  html, body { margin: 0; padding: 0; background: #f8ece3; }
+  * { box-sizing: border-box; }
+  a { color: #a9603f; text-decoration: none; }
+  a:hover { color: #1e3554; }
+  ::selection { background: #DCC7B4; }
+</style>
+</helmet>
+
+<div style="background:#f8ece3; color:#1e3554; font-family:'Montserrat',system-ui,sans-serif; font-weight:400">
+
+  <nav style="position:sticky; top:0; z-index:50; display:flex; align-items:center; justify-content:space-between; gap:14px 24px; flex-wrap:wrap; padding:14px clamp(16px,5vw,72px); background:rgba(248,236,227,0.86); backdrop-filter:blur(10px); border-bottom:1px solid rgba(30,53,84,0.08)">
+    <a href="#inicio" style="display:flex; align-items:center"><img src="./assets/logo-lina-navy.svg" alt="Lina Caamaño — Estudio de Interiorismo" style="height:clamp(26px,3.6vw,40px); width:auto; display:block" /></a>
+    <sc-if value="{{ esEscritorio }}" hint-placeholder-val="{{ true }}">
+      <div style="display:flex; align-items:center; flex-wrap:wrap; gap:8px clamp(10px,2.4vw,34px); font-size:clamp(11px,1.3vw,13px); letter-spacing:0.13em; text-transform:uppercase">
+        <a href="#sobre-mi" style="color:#33405A">Sobre mí</a>
+        <a href="#servicios" style="color:#33405A">Servicios</a>
+        <a href="#por-que" style="color:#33405A">Por qué</a>
+        <a href="#contacto" style="display:inline-block; padding:10px 18px; border:1px solid #1e3554; border-radius:999px; color:#1e3554" style-hover="background:#1e3554; color:#f8ece3">Agendar llamada</a>
+      </div>
+    </sc-if>
+    <sc-if value="{{ esMovil }}">
+      <button type="button" onClick="{{ alternarMenu }}" aria-label="Abrir menú" style="display:flex; flex-direction:column; justify-content:center; gap:5px; width:46px; height:46px; padding:0 10px; background:transparent; border:1px solid rgba(30,53,84,0.25); border-radius:999px; cursor:pointer">
+        <span style="display:block; height:1.5px; background:#1e3554; border-radius:2px; transition:transform .35s ease, opacity .25s ease; transform:{{ barra1 }}"></span>
+        <span style="display:block; height:1.5px; background:#1e3554; border-radius:2px; transition:opacity .2s ease; opacity:{{ barra2 }}"></span>
+        <span style="display:block; height:1.5px; background:#1e3554; border-radius:2px; transition:transform .35s ease; transform:{{ barra3 }}"></span>
+      </button>
+    </sc-if>
+  </nav>
+
+  <sc-if value="{{ esMovil }}">
+    <div onClick="{{ cerrarMenu }}" style="position:fixed; inset:0; z-index:49; background:rgba(248,236,227,0.97); backdrop-filter:blur(6px); display:flex; flex-direction:column; justify-content:center; gap:6px; padding:96px 32px 48px; transition:opacity .42s cubic-bezier(.22,.61,.36,1), transform .5s cubic-bezier(.22,.61,.36,1), visibility .42s; opacity:{{ menuOpacidad }}; visibility:{{ menuVisibilidad }}; pointer-events:{{ menuEventos }}; transform:{{ menuTransform }}">
+      <a href="#sobre-mi" style="padding:14px 0; font-family:'Cormorant Garamond',serif; font-size:34px; line-height:1.1; color:#1e3554; border-bottom:1px solid rgba(30,53,84,0.12)">Sobre mí</a>
+      <a href="#servicios" style="padding:14px 0; font-family:'Cormorant Garamond',serif; font-size:34px; line-height:1.1; color:#1e3554; border-bottom:1px solid rgba(30,53,84,0.12)">Servicios</a>
+      <a href="#por-que" style="padding:14px 0; font-family:'Cormorant Garamond',serif; font-size:34px; line-height:1.1; color:#1e3554; border-bottom:1px solid rgba(30,53,84,0.12)">Por qué elegirnos</a>
+      <a href="#contacto" style="margin-top:26px; align-self:start; padding:16px 30px; background:#1e3554; color:#f8ece3; border-radius:999px; font-size:13px; letter-spacing:0.11em; text-transform:uppercase">Agendar llamada</a>
+      <div style="display:flex; gap:22px; margin-top:34px; font-size:11px; letter-spacing:0.16em; text-transform:uppercase; color:#33405A">
+        <a href="https://wa.me/573165560411" target="_blank" rel="noopener" style="color:#33405A">WhatsApp</a>
+        <a href="https://www.instagram.com/linacaamano?igsh=MWlscG91ODcwdXUzeg==" target="_blank" rel="noopener" style="color:#33405A">Instagram</a>
+      </div>
+    </div>
+  </sc-if>
+
+  <section id="inicio" data-screen-label="Hero" style="position:relative; min-height:min(92vh,860px); display:grid; grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr)); align-items:stretch; gap:0">
+    <div style="display:flex; flex-direction:column; justify-content:center; gap:20px; padding:clamp(48px,7vw,104px) clamp(24px,5vw,72px)">
+      <span data-reveal style="font-size:12px; letter-spacing:0.3em; text-transform:uppercase; color:#a9603f">Estudio de interiorismo · Colombia</span>
+
+      <sc-if value="{{ isConviccion }}" hint-placeholder-val="{{ true }}">
+        <h1 data-reveal style="margin:0; font-family:'Cormorant Garamond',serif; font-weight:400; font-size:clamp(44px,6.4vw,86px); line-height:1; letter-spacing:-0.015em">Transformamos tu espacio en <em style="font-style:italic; color:#a9603f">el mejor lugar del mundo</em> para estar.</h1>
+        <p data-reveal style="margin:0; max-width:44ch; margin-top:2px; font-size:clamp(16px,1.3vw,19px); line-height:1.55; color:#33405A">Vivir bonito no es un lujo: es una forma de estar en el mundo. Diseño casas que se sienten tuyas desde el primer día, con criterio detrás de cada decisión.</p>
+      </sc-if>
+
+      <sc-if value="{{ isInvitacion }}">
+        <h1 data-reveal style="margin:0; font-family:'Cormorant Garamond',serif; font-weight:400; font-size:clamp(44px,6.4vw,86px); line-height:1; letter-spacing:-0.015em">Vivir bonito no es un privilegio. <em style="font-style:italic; color:#a9603f">Es un derecho.</em></h1>
+        <p data-reveal style="margin:0; max-width:44ch; font-size:clamp(16px,1.3vw,19px); line-height:1.55; color:#33405A">Soy Lina Caamaño. Acompaño a quienes quieren habitar mejor: desde una duda puntual hasta la entrega completa de tu espacio, con obra y proveedores coordinados por mí.</p>
+      </sc-if>
+
+      <div data-reveal style="display:flex; flex-wrap:wrap; align-items:center; gap:18px; margin-top:10px">
+        <a href="#contacto" style="display:inline-block; padding:17px 34px; background:#1e3554; color:#f8ece3; border-radius:999px; font-size:14px; letter-spacing:0.11em; text-transform:uppercase" style-hover="background:#a9603f; color:#FDF8F4">Quiero cotizar mi espacio</a>
+        <a href="#servicios" style="display:inline-flex; align-items:center; align-self:center; height:52px; padding:0 4px; font-size:14px; letter-spacing:0.08em; color:#33405A" style-hover="color:#1e3554"><span style="border-bottom:1px solid rgba(169,96,63,0.4); padding-bottom:3px">Ver servicios</span></a>
+      </div>
+      <figure data-reveal style="margin:14px 0 0; padding-left:22px; border-left:2px solid #c2d1e9; max-width:46ch">
+        <blockquote style="margin:0; font-family:'Cormorant Garamond',serif; font-style:italic; font-size:clamp(17px,1.5vw,21px); line-height:1.45; color:#33405A">“El diseño interior no consiste en decorar con bonitos cuadros y objetos. Se trata de mejorar la vida de las personas.”</blockquote>
+        <figcaption style="margin-top:10px; font-size:11px; letter-spacing:0.22em; text-transform:uppercase; color:#1e3554">Albert Hadley</figcaption>
+      </figure>
+    </div>
+    <div style="position:relative; min-height:min(88vh,860px)">
+      <sc-if value="{{ esEscritorio }}" hint-placeholder-val="{{ true }}">
+        <image-slot id="hero-desktop" shape="rect" placeholder="Foto hero escritorio — vertical / 3:4"></image-slot>
+      </sc-if>
+      <sc-if value="{{ esMovil }}">
+        <image-slot id="hero-mobile" shape="rect" placeholder="Foto hero móvil — vertical, más cerrada"></image-slot>
+      </sc-if>
+    </div>
+  </section>
+
+  <section id="sobre-mi" data-screen-label="Sobre mí" style="padding:clamp(72px,10vw,148px) clamp(24px,5vw,72px); background:#FDF8F4">
+    <div style="max-width:1180px; margin:0 auto; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr)); gap:clamp(36px,5vw,88px); align-items:start">
+      <div data-reveal style="display:flex; flex-direction:column; gap:16px; align-self:start">
+        <div style="position:relative; width:100%; aspect-ratio:4/5; flex:0 0 auto">
+          <image-slot id="retrato-lina" shape="rounded" radius="4" placeholder="Retrato de Lina"></image-slot>
+        </div>
+      </div>
+      <div>
+        <span data-reveal style="font-size:12px; letter-spacing:0.3em; text-transform:uppercase; color:#a9603f">Sobre mí</span>
+        <h2 data-reveal style="margin:18px 0 28px; font-family:'Cormorant Garamond',serif; font-weight:400; font-size:clamp(34px,4.4vw,58px); line-height:1.02">Hola, soy Lina</h2>
+        <div style="display:grid; gap:20px; font-size:clamp(15px,1.15vw,17px); line-height:1.45; color:#33405A; max-width:62ch; text-wrap:pretty">
+          <p data-reveal style="margin:0">Crecí viendo trabajar a mi mamá. Ella era decoradora de interiores, y de tanto acompañarla entendí algo mucho antes de saber que sería mi oficio: vivir bonito no es un lujo. Es una forma de estar en el mundo.</p>
+          <p data-reveal style="margin:0">Con los años eso se volvió mi convicción y hoy es la base de mi estudio. El buen vivir no es un privilegio, es un derecho. El interiorismo no es para unos cuantos.</p>
+          <p data-reveal style="margin:0">Y no se trata de gastar más. Se trata de saber qué y cómo se invierte. Con poco presupuesto también se puede vivir bien, siempre que haya criterio detrás de cada decisión.</p>
+          <p data-reveal style="margin:0">Porque tu casa, tu oficina, cualquier espacio que habites es el reflejo de lo que eres, de lo que te gusta y de tu historia. Mi trabajo es que se note, y que además funcione.</p>
+          <p data-reveal style="margin:0; font-family:'Cormorant Garamond',serif; font-style:italic; font-size:clamp(19px,1.7vw,24px); line-height:1.35; color:#1e3554">Eso es Lina Caamaño, estudio de interiorismo.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="servicios" data-screen-label="Servicios" style="padding:clamp(72px,10vw,148px) clamp(24px,5vw,72px)">
+    <div style="max-width:1180px; margin:0 auto">
+      <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr)); gap:32px; align-items:end; margin-bottom:clamp(40px,5vw,72px)">
+        <div>
+          <span data-reveal style="font-size:12px; letter-spacing:0.3em; text-transform:uppercase; color:#a9603f">Servicios</span>
+          <h2 data-reveal style="margin:18px 0 0; font-family:'Cormorant Garamond',serif; font-weight:400; font-size:clamp(30px,3.6vw,52px); line-height:1.02; white-space:nowrap">Cómo puedo acompañarte</h2>
+        </div>
+        <p data-reveal style="margin:0; align-self:end; font-size:clamp(15px,1.15vw,17px); line-height:1.58; color:#33405A; max-width:46ch">Desde una duda puntual hasta la entrega de tu espacio terminado. Tú decides hasta dónde me necesitas.</p>
+      </div>
+
+      <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(258px,100%),1fr)); gap:clamp(20px,2vw,28px)">
+        <sc-for list="{{ servicios }}" as="s" hint-placeholder-count="4">
+          <article data-reveal style="display:flex; flex-direction:column; background:#FDF8F4; border:1px solid rgba(30,53,84,0.08)" style-hover="border-color:rgba(169,96,63,0.55)">
+            <div style="position:relative; aspect-ratio:4/3">
+              <image-slot id="{{ s.slot }}" shape="rect" placeholder="{{ s.foto }}"></image-slot>
+            </div>
+            <div style="padding:26px 24px 28px; display:flex; flex-direction:column; gap:12px; flex:1">
+              <span style="font-size:11px; letter-spacing:0.24em; color:#a9603f">{{ s.num }}</span>
+              <h3 style="margin:0; font-family:'Cormorant Garamond',serif; font-weight:400; font-size:26px; line-height:1.12">{{ s.titulo }}</h3>
+              <p style="margin:0; font-size:15px; line-height:1.35; color:#33405A">{{ s.desc }}</p>
+            </div>
+          </article>
+        </sc-for>
+      </div>
+
+      <div data-reveal style="display:flex; justify-content:center; margin-top:clamp(36px,4vw,56px)">
+        <a href="#contacto" style="display:inline-flex; align-items:center; gap:12px; padding:16px 32px; border:1px solid #1e3554; border-radius:999px; font-size:14px; letter-spacing:0.11em; text-transform:uppercase; color:#1e3554" style-hover="background:#1e3554; color:#f8ece3">Ver todos los servicios <span style="font-family:'Cormorant Garamond',serif">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="por-que" data-screen-label="Por qué elegirnos" style="position:relative; padding:clamp(80px,11vw,160px) clamp(24px,5vw,72px); background:#1e3554; color:#f8ece3">
+    <div style="max-width:1180px; margin:0 auto; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr)); gap:clamp(40px,6vw,90px); align-items:center">
+      <div>
+        <span data-reveal style="font-size:12px; letter-spacing:0.3em; text-transform:uppercase; color:#E2B091">Por qué elegirnos</span>
+        <h2 data-reveal style="margin:20px 0 30px; font-family:'Cormorant Garamond',serif; font-weight:400; font-size:clamp(34px,3.9vw,52px); line-height:1.04">Vivir bonito no es un privilegio. <em style="font-style:italic; color:#E2B091">Es un derecho.</em></h2>
+        <div style="display:grid; gap:20px; font-size:clamp(15px,1.15vw,17px); line-height:1.45; color:rgba(248,236,227,0.78); max-width:56ch; text-wrap:pretty">
+          <p data-reveal style="margin:0">Queremos romper con la idea de que el interiorismo es algo exclusivo, para unas pocas casas y unos pocos presupuestos. Un hogar bonito, agradable y bien pensado puede ser de cualquier persona que lo quiera.</p>
+          <p data-reveal style="margin:0">No se trata de invertir mucho dinero. Se trata de saber qué y cómo se invierte. Ahí está la diferencia, y ese es exactamente mi trabajo.</p>
+        </div>
+      </div>
+      <div data-reveal style="position:relative; aspect-ratio:1/1">
+        <image-slot id="por-que-foto" shape="rounded" radius="4" placeholder="Ambiente cálido — comedor o rincón"></image-slot>
+      </div>
+    </div>
+  </section>
+
+  <section data-screen-label="Frase" style="padding:clamp(76px,10vw,150px) clamp(24px,5vw,72px); text-align:center">
+    <div data-reveal style="max-width:940px; margin:0 auto; display:grid; gap:26px">
+      <p style="margin:0; font-family:'Cormorant Garamond',serif; font-weight:400; font-size:clamp(28px,3.6vw,48px); line-height:1.15">El diseño de interiores no se trata de llenar un espacio con cosas bonitas. Se trata de que quien lo habita <em style="font-style:italic; color:#a9603f">viva mejor</em>.</p>
+      <p style="margin:0; font-size:clamp(15px,1.2vw,18px); letter-spacing:0.02em; color:#33405A">Lo bello enamora, lo funcional se queda. El buen diseño hace las dos cosas.</p>
+    </div>
+  </section>
+
+  <section id="contacto" data-screen-label="Contacto" style="padding:0 clamp(24px,5vw,72px) clamp(72px,9vw,130px)">
+    <div style="max-width:1180px; margin:0 auto; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr)); gap:clamp(36px,5vw,80px); background:#FDF8F4; border:1px solid rgba(30,53,84,0.08); padding:clamp(32px,4.5vw,68px)">
+      <div>
+        <span data-reveal style="font-size:12px; letter-spacing:0.3em; text-transform:uppercase; color:#a9603f">Contacto</span>
+        <h2 data-reveal style="margin:18px 0 22px; font-family:'Cormorant Garamond',serif; font-weight:400; font-size:clamp(32px,4.2vw,54px); line-height:1.02">Agendemos una llamada</h2>
+        <p data-reveal style="margin:0 0 32px; font-size:clamp(15px,1.15vw,17px); line-height:1.58; color:#33405A; max-width:44ch">Cuéntame qué espacio quieres transformar. Hablamos 20 minutos, sin costo, y te digo con honestidad por dónde empezaría.</p>
+        <div style="display:grid; gap:14px; font-size:15px">
+          <a href="https://wa.me/573165560411" target="_blank" rel="noopener" style="display:flex; flex-wrap:wrap; align-items:center; gap:4px 12px; min-width:0; overflow-wrap:anywhere; color:#33405A" style-hover="color:#a9603f"><span style="font-size:11px; letter-spacing:0.2em; text-transform:uppercase; color:#1e3554; min-width:min(92px,22vw)">WhatsApp</span> +57 316 556 0411</a>
+          <a href="mailto:linacaamanoestudio@gmail.com" onClick="{{ copiarCorreo }}" title="Clic para copiar" style="display:flex; flex-wrap:wrap; align-items:center; gap:4px 12px; min-width:0; overflow-wrap:anywhere; color:#33405A; cursor:copy" style-hover="color:#a9603f"><span style="font-size:11px; letter-spacing:0.2em; text-transform:uppercase; color:#1e3554; min-width:min(92px,22vw)">Correo</span> linacaamanoestudio@gmail.com<sc-if value="{{ copiado }}"><span style="font-size:11px; letter-spacing:0.16em; text-transform:uppercase; color:#a9603f">· copiado</span></sc-if></a>
+          <a href="https://www.instagram.com/linacaamano?igsh=MWlscG91ODcwdXUzeg==" target="_blank" rel="noopener" style="display:flex; flex-wrap:wrap; align-items:center; gap:4px 12px; min-width:0; overflow-wrap:anywhere; color:#33405A" style-hover="color:#a9603f"><span style="font-size:11px; letter-spacing:0.2em; text-transform:uppercase; color:#1e3554; min-width:min(92px,22vw)">Instagram</span> @linacaamanoestudio</a>
+        </div>
+      </div>
+
+      <form onSubmit="{{ enviar }}" style="display:grid; gap:18px; align-content:start">
+        <label style="display:grid; gap:8px; font-size:11px; letter-spacing:0.2em; text-transform:uppercase; color:#1e3554">Nombre
+          <input name="nombre" required="{{ true }}" placeholder="Tu nombre" style="font-family:'Montserrat',sans-serif; font-size:16px; font-weight:400; color:#1e3554; padding:14px 0; border:0; border-bottom:1px solid rgba(30,53,84,0.2); background:transparent; outline:none" style-focus="border-color:#a9603f" />
+        </label>
+        <label style="display:grid; gap:8px; font-size:11px; letter-spacing:0.2em; text-transform:uppercase; color:#1e3554">Correo o WhatsApp
+          <input name="contacto" required="{{ true }}" placeholder="Para responderte" style="font-family:'Montserrat',sans-serif; font-size:16px; font-weight:400; color:#1e3554; padding:14px 0; border:0; border-bottom:1px solid rgba(30,53,84,0.2); background:transparent; outline:none" style-focus="border-color:#a9603f" />
+        </label>
+        <label style="display:grid; gap:8px; font-size:11px; letter-spacing:0.2em; text-transform:uppercase; color:#1e3554">Qué necesitas
+          <select name="servicio" style="font-family:'Montserrat',sans-serif; font-size:16px; font-weight:400; color:#1e3554; padding:14px 0; border:0; border-bottom:1px solid rgba(30,53,84,0.2); background:transparent; outline:none" style-focus="border-color:#a9603f">
+            <option>Empieza por aquí — consultoría</option>
+            <option>Diseña tu espacio</option>
+            <option>Proyecto completo</option>
+            <option>Textiles decorativos</option>
+            <option>Aún no lo sé</option>
+          </select>
+        </label>
+        <label style="display:grid; gap:8px; font-size:11px; letter-spacing:0.2em; text-transform:uppercase; color:#1e3554">Cuéntame del espacio
+          <textarea name="mensaje" rows="1" placeholder="Tipo de espacio, ciudad, tiempos" style="font-family:'Montserrat',sans-serif; font-size:16px; font-weight:400; color:#1e3554; padding:14px 0; border:0; border-bottom:1px solid rgba(30,53,84,0.2); background:transparent; outline:none; resize:vertical" style-focus="border-color:#a9603f"></textarea>
+        </label>
+        <button type="submit" style="margin-top:8px; padding:17px 30px; background:#1e3554; color:#f8ece3; border:0; border-radius:999px; font-family:'Montserrat',sans-serif; font-size:14px; letter-spacing:0.11em; text-transform:uppercase; cursor:pointer" style-hover="background:#a9603f">Enviar por WhatsApp</button>
+        <sc-if value="{{ enviado }}">
+          <p style="margin:0; font-size:14px; color:#a9603f">Gracias, {{ nombreEnviado }}. Se abrió WhatsApp con tu mensaje listo: solo dale enviar.</p>
+        </sc-if>
+      </form>
+    </div>
+  </section>
+
+  <footer style="padding:36px clamp(24px,5vw,72px) 44px; border-top:1px solid rgba(30,53,84,0.1); display:flex; flex-wrap:wrap; gap:18px; align-items:center; justify-content:space-between; font-size:12px; letter-spacing:0.13em; text-transform:uppercase; color:#1e3554">
+    <img src="./assets/logo-lina-navy.svg" alt="Lina Caamaño — Estudio de Interiorismo" style="height:40px; width:auto; display:block" />
+    <div style="display:flex; gap:22px">
+      <a href="https://wa.me/573165560411" target="_blank" rel="noopener" style="color:#1e3554" style-hover="color:#1e3554">WhatsApp</a>
+      <a href="https://www.instagram.com/linacaamano?igsh=MWlscG91ODcwdXUzeg==" target="_blank" rel="noopener" style="color:#1e3554" style-hover="color:#1e3554">Instagram</a>
+      <a href="mailto:linacaamanoestudio@gmail.com" onClick="{{ copiarCorreo }}" title="Clic para copiar" style="color:#1e3554; cursor:copy" style-hover="color:#1e3554">Correo</a>
+    </div>
+    <span>Estudio de interiorismo · {{ anio }}</span>
+  </footer>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;copyDirection&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;conviccion&quot;,&quot;invitacion&quot;],&quot;default&quot;:&quot;conviccion&quot;,&quot;tsType&quot;:&quot;'conviccion' | 'invitacion'&quot;,&quot;section&quot;:&quot;Copy&quot;},&quot;forzarMovil&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Vista&quot;,&quot;label&quot;:&quot;Forzar versión móvil&quot;}}">
+class Component extends DCLogic {
+  state = { enviado: false, nombreEnviado: "", copiado: false, esMovil: false, menuAbierto: false };
+
+  _watchWidth() {
+    const mq = window.matchMedia("(max-width: 760px)");
+    const set = () => this.setState({ esMovil: mq.matches, menuAbierto: mq.matches && this.state.menuAbierto });
+    set();
+    mq.addEventListener ? mq.addEventListener("change", set) : mq.addListener(set);
+    this._mq = mq; this._mqSet = set;
+  }
+
+  componentDidMount() {
+    const els = Array.from(document.querySelectorAll("[data-reveal]"));
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    this._bindNav();
+    this._watchWidth();
+    if (reduce) return;
+    els.forEach((el, i) => {
+      el.style.opacity = "0";
+      el.style.transform = "translateY(18px)";
+      el.style.transition = "opacity .9s cubic-bezier(.22,.61,.36,1), transform .9s cubic-bezier(.22,.61,.36,1)";
+      el.style.transitionDelay = (i % 5) * 70 + "ms";
+    });
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        e.target.style.opacity = "1";
+        e.target.style.transform = "none";
+        io.unobserve(e.target);
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+    els.forEach((el) => io.observe(el));
+    this._io = io;
+    this._bindNav();
+  }
+
+  componentDidUpdate() { this._bindNav(); }
+
+  _bindNav() {
+    const nav = document.querySelector("nav");
+    if (!nav || this._navBound === nav) return;
+    this._navBound = nav;
+    const syncOffset = () => {
+      const h = Math.ceil(nav.getBoundingClientRect().height);
+      document.documentElement.style.setProperty("--nav-h", h + 18 + "px");
+    };
+    syncOffset();
+    window.addEventListener("resize", syncOffset);
+    this._syncOffset = syncOffset;
+    nav.style.transition = "transform .45s cubic-bezier(.22,.61,.36,1), box-shadow .45s ease";
+    nav.style.willChange = "transform";
+    const scrollTop = () => {
+      const de = document.documentElement;
+      if (de.scrollHeight > de.clientHeight + 1) return de.scrollTop || window.scrollY || 0;
+      if (document.body.scrollHeight > document.body.clientHeight + 1) return document.body.scrollTop;
+      return window.scrollY || 0;
+    };
+    let last = scrollTop();
+    let ticking = false;
+    const apply = () => {
+      ticking = false;
+      const y = scrollTop();
+      const delta = y - last;
+      last = y;
+      if (Math.abs(delta) < 2) return;
+      const hide = delta > 0 && y > 140;
+      nav.style.transform = hide ? "translateY(-104%)" : "translateY(0)";
+      nav.style.boxShadow = !hide && y > 140 ? "0 10px 30px rgba(30,53,84,0.07)" : "none";
+    };
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(apply);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    this._onScroll = onScroll;
+  }
+
+  componentWillUnmount() {
+    if (this._io) this._io.disconnect();
+    if (this._onScroll) window.removeEventListener("scroll", this._onScroll);
+    if (this._syncOffset) window.removeEventListener("resize", this._syncOffset);
+  }
+
+  renderVals() {
+    const dir = this.props.copyDirection ?? "conviccion";
+    const movil = this.props.forzarMovil ? true : this.state.esMovil;
+    return {
+      isConviccion: dir === "conviccion",
+      isInvitacion: dir === "invitacion",
+      anio: new Date().getFullYear(),
+      enviado: this.state.enviado,
+      nombreEnviado: this.state.nombreEnviado,
+      copiado: this.state.copiado,
+      esMovil: movil,
+      esEscritorio: !movil,
+      menuAbierto: this.state.menuAbierto,
+      menuOpacidad: this.state.menuAbierto ? 1 : 0,
+      menuVisibilidad: this.state.menuAbierto ? "visible" : "hidden",
+      menuEventos: this.state.menuAbierto ? "auto" : "none",
+      menuTransform: this.state.menuAbierto ? "translateY(0)" : "translateY(-14px)",
+      barra1: this.state.menuAbierto ? "translateY(6.5px) rotate(45deg)" : "none",
+      barra2: this.state.menuAbierto ? 0 : 1,
+      barra3: this.state.menuAbierto ? "translateY(-6.5px) rotate(-45deg)" : "none",
+      alternarMenu: () => this.setState((s) => ({ menuAbierto: !s.menuAbierto })),
+      cerrarMenu: () => this.setState({ menuAbierto: false }),
+      copiarCorreo: (e) => {
+        e.preventDefault();
+        const mail = "linacaamanoestudio@gmail.com";
+        const done = () => {
+          this.setState({ copiado: true });
+          clearTimeout(this._copyT);
+          this._copyT = setTimeout(() => this.setState({ copiado: false }), 2200);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(mail).then(done).catch(done);
+        } else {
+          const ta = document.createElement("textarea");
+          ta.value = mail;
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand("copy"); } catch (err) {}
+          document.body.removeChild(ta);
+          done();
+        }
+      },
+      enviar: (e) => {
+        e.preventDefault();
+        const f = new FormData(e.target);
+        const n = String(f.get("nombre") || "").trim();
+        const texto =
+          "Hola Lina, soy " + (n || "…") + "." +
+          "\nQuiero: " + f.get("servicio") +
+          "\nEspacio: " + (String(f.get("mensaje") || "").trim() || "—") +
+          "\nMe contactas en: " + (String(f.get("contacto") || "").trim() || "—");
+        window.open("https://wa.me/573165560411?text=" + encodeURIComponent(texto), "_blank", "noopener");
+        this.setState({ enviado: true, nombreEnviado: n.split(" ")[0] });
+      },
+      servicios: [
+        { num: "01", slot: "serv-1", foto: "Moodboard / mesa de trabajo", titulo: "Empieza por aquí", desc: "Consultoría por horas, moodboards y guías. Criterio profesional sin proyecto completo." },
+        { num: "02", slot: "serv-2", foto: "Render o planta de un espacio", titulo: "Diseña tu espacio", desc: "Asesoría presencial o virtual, renders y styling. Un plan claro para tu casa." },
+        { num: "03", slot: "serv-3", foto: "Proyecto terminado", titulo: "Proyecto completo", desc: "Del concepto a la entrega, con la obra y los proveedores coordinados por mí." },
+        { num: "04", slot: "serv-4", foto: "Textil artesanal en detalle", titulo: "Textiles decorativos artesanales", desc: "Piezas artesanales en fibras naturales, tejidas a mano para tu espacio." }
+      ]
+    };
+  }
+}
+
+</script>
+</body>
+</html>
